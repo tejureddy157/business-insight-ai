@@ -3,13 +3,13 @@ import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { sendChat } from "@/lib/chat.functions";
-import { Building2, Send, Loader2 } from "lucide-react";
+import { Send, Loader2, Bot } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Real Estate Assistant" },
-      { name: "description", content: "Chat with our real estate assistant about properties, pricing, and site visits." },
+      { title: "AI Assistant" },
+      { name: "description", content: "Chat with our AI assistant." },
     ],
   }),
   component: Index,
@@ -19,8 +19,7 @@ type Message = { role: "user" | "assistant"; content: string };
 
 const GREETING: Message = {
   role: "assistant",
-  content:
-    "Hi! I'm your real estate assistant. I can help you explore properties, share pricing, schedule a site visit, or connect you with our sales team. How can I help today?",
+  content: "Hi there! I'm your AI assistant. How can I help you today?",
 };
 
 function Index() {
@@ -52,7 +51,7 @@ function Index() {
         {
           role: "assistant",
           content:
-            "I'm having trouble responding right now. Please try again, or share your contact details and our team will reach out.",
+            "I'm having trouble responding right now. Please try again later.",
         },
       ]);
     } finally {
@@ -65,11 +64,11 @@ function Index() {
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-4">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Building2 className="h-5 w-5" />
+            <Bot className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold leading-tight">Real Estate Assistant</h1>
-            <p className="text-xs text-muted-foreground">Properties · Pricing · Site visits</p>
+            <h1 className="text-lg font-semibold leading-tight">AI Assistant</h1>
+            <p className="text-xs text-muted-foreground">Ask me anything</p>
           </div>
         </div>
       </header>
@@ -119,7 +118,7 @@ function Index() {
                 }
               }}
               rows={1}
-              placeholder="Ask about properties, pricing, or book a site visit…"
+              placeholder="Type your message..."
               className="min-h-[44px] max-h-32 flex-1 resize-none rounded-xl border border-input bg-card px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-ring"
             />
             <button
@@ -131,9 +130,6 @@ function Index() {
               <Send className="h-4 w-4" />
             </button>
           </div>
-          <p className="mt-2 text-center text-[11px] text-muted-foreground">
-            Answers are based on our knowledge base. For anything else, we'll connect you with our team.
-          </p>
         </div>
       </main>
     </div>
